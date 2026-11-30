@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #160507;
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.hotspot-sprite {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .knitted-hotspot,
+  .screening-box-hotspot {
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, filter;
+  }
+
+  .hotspot-sprite {
+    display: block;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .knitted-hotspot:hover,
+  .knitted-hotspot:focus-visible {
+    transform: translateY(-2px) scale(1.032);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.68)) brightness(1.1);
+  }
+
+  .knitted-hotspot:active {
+    transform: translateY(1px) scale(0.975);
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55)) brightness(1.02);
+  }
+
+  .screening-box-hotspot:hover,
+  .screening-box-hotspot:focus-visible {
+    transform: translateY(-3px) scale(1.022);
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72)) brightness(1.07);
+  }
+
+  .screening-box-hotspot:active {
+    transform: translateY(1px) scale(0.985);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6)) brightness(1.01);
+  }
+
+  .knitted-hotspot:hover .hotspot-sprite,
+  .knitted-hotspot:focus-visible .hotspot-sprite,
+  .knitted-hotspot:active .hotspot-sprite,
+  .screening-box-hotspot:hover .hotspot-sprite,
+  .screening-box-hotspot:focus-visible .hotspot-sprite,
+  .screening-box-hotspot:active .hotspot-sprite {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knitted-hotspot,
+  .knitted-hotspot:hover,
+  .knitted-hotspot:focus-visible,
+  .knitted-hotspot:active,
+  .screening-box-hotspot,
+  .screening-box-hotspot:hover,
+  .screening-box-hotspot:focus-visible,
+  .screening-box-hotspot:active,
+  .hotspot-sprite {
+    transition: none;
+    transform: none;
+  }
+}
